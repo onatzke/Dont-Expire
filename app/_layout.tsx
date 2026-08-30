@@ -1,24 +1,39 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
 import { Stack } from 'expo-router';
+import { SQLiteProvider } from 'expo-sqlite';
 import { StatusBar } from 'expo-status-bar';
+import { Suspense } from 'react';
+import { ActivityIndicator, View } from 'react-native';
 import 'react-native-reanimated';
 
-import { useColorScheme } from '@/hooks/use-color-scheme';
+import { DATABASE_NAME, migrate } from '@/db/migrations';
+import { palette } from '@/theme/tokens';
 
-export const unstable_settings = {
-  anchor: '(tabs)',
-};
+function Loading() {
+    return (
+        <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: palette.bg }}>
+            <ActivityIndicator color={palette.rose} />
+        </View>
+    );
+}
 
 export default function RootLayout() {
-  const colorScheme = useColorScheme();
-
-  return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
-      </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
-  );
+    return (
+        <Suspense fallback={<Loading />}>
+            <SQLiteProvider databaseName={DATABASE_NAME} onInit={migrate} useSuspense>
+                <StatusBar style="dark" />
+                <Stack
+                    screenOptions={{
+                        headerShadowVisible: false,
+                        headerBackTitle: '',
+                        headerStyle: { backgroundColor: palette.bg },
+                        headerTitleStyle: { color: palette.ink, fontSize: 17 },
+                        headerTintColor: palette.rose,
+                        contentStyle: { backgroundColor: palette.bg },
+                    }}
+                >
+                    <Stack.Screen name="index" options={{ headerShown: false }} />
+                </Stack>
+            </SQLiteProvider>
+        </Suspense>
+    );
 }
