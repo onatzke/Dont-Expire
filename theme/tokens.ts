@@ -14,6 +14,8 @@ export const palette = {
     rose: '#C4547A', // primary actions
     rosePressed: '#A94466',
     roseSoft: '#F9E3EA', // tinted fills
+    roseFold: '#EFC9D8', // the underside of the folded corner on opened items
+    expiredRow: '#FBEBEF', // faint wash behind rows that are past their date
     sage: '#5E9E7E', // secondary accent, "all good" states
     sageSoft: '#E4F1EA',
 } as const;
@@ -44,7 +46,6 @@ export const radius = {
     pill: 999,
 } as const;
 
-
 export const type = {
     display: { fontSize: 40, fontWeight: '300', letterSpacing: -1 },
     title: { fontSize: 28, fontWeight: '600', letterSpacing: -0.5 },
@@ -55,8 +56,9 @@ export const type = {
 } as const;
 
 export const layout = {
-    rowHeight: 76,
-    thumbSize: 52,
+    rowHeight: 92,
+    thumbSize: 64,
+    foldSize: 18,
     edgeBarWidth: 3, // the vertical status bar at the row's leading edge
     screenPadding: spacing.xl,
 } as const;
